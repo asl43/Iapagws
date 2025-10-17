@@ -1,0 +1,148 @@
+<!doctype html>
+
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IA Chat Aggregator — Links</title>
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:linear-gradient(180deg,#071024 0%,#021025 100%); color:#e6eef6;min-height:100vh}
+    .wrap{max-width:1100px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    header h1{margin:0;font-size:20px}
+    header p{margin:0;color:var(--muted)}
+    .search{margin-top:18px;display:flex;gap:8px}
+    .search input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit}
+    .grid{display:grid;gap:12px;margin-top:18px}
+    @media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .card h3{margin:0 0 8px 0}
+    .links{display:flex;flex-direction:column;gap:8px}
+    .link{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:rgba(255,255,255,0.015);text-decoration:none;color:inherit;border:1px solid transparent}
+    .link:hover{border-color:rgba(255,255,255,0.04);transform:translateY(-2px)}
+    .meta{font-size:13px;color:var(--muted)}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    .badge{background:rgba(6,182,212,0.12);color:var(--accent);padding:4px 8px;border-radius:999px;font-weight:600;font-size:12px}
+    .category{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .cat{background:rgba(255,255,255,0.02);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>IA Chat Aggregator</h1>
+        <p>Lista de chats de IA — clique para abrir em nova aba. Pesquisa rápida inclusa.</p>
+      </div>
+      <div style="margin-left:auto"><span class="badge">Grátis para testar</span></div>
+    </header><div class="search">
+  <input id="q" placeholder="Pesquisar por nome (ex: chatGPT, Claude, Gemini)..." oninput="filter()" />
+  <button onclick="clearQ()">Limpar</button>
+</div>
+
+<div class="grid">
+  <section class="card">
+    <h3>Principais</h3>
+    <div class="links" id="main-links">
+      <a class="link" href="https://chat.openai.com" target="_blank" rel="noopener noreferrer"><div>
+        <strong>ChatGPT</strong><div class="meta">OpenAI — GPT-4 / GPT-3.5</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://claude.ai" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Claude</strong><div class="meta">Anthropic — focado em raciocínio</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Gemini</strong><div class="meta">Google — multimodal e pesquisa</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://chat.qwen.ai" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Qwen Chat</strong><div class="meta">Alibaba Cloud — multilíngue</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Perplexity AI</strong><div class="meta">Respostas com fontes</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://you.com" target="_blank" rel="noopener noreferrer"><div>
+        <strong>You.com / YouChat</strong><div class="meta">Busca + chat</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://x.ai" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Grok (xAI)</strong><div class="meta">xAI — estilo mais informal</div></div><div>🔗</div></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Agregadores / Multi-modelo</h3>
+    <div class="links" id="agg-links">
+      <a class="link" href="https://overchat.ai" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Overchat AI</strong><div class="meta">Acessa vários modelos numa só interface</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://poe.com" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Poe by Quora</strong><div class="meta">Vários modelos (Claude, GPT, etc.)</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Perplexity (também agregador)</strong><div class="meta">Busca+IA com fontes</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://huggingface.co/chat" target="_blank" rel="noopener noreferrer"><div>
+        <strong>HuggingChat</strong><div class="meta">Hugging Face — open source</div></div><div>🔗</div></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Outros e emergentes</h3>
+    <div class="links" id="other-links">
+      <a class="link" href="https://kimi.moonshot.cn" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Kimi</strong><div class="meta">Moonshot AI — respostas técnicas</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://chat.mistral.ai" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Mistral / Le Chat</strong><div class="meta">Modelos europeus</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://pi.ai" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Pi AI (Inflection)</strong><div class="meta">Conversas naturais</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://chatdoc.com" target="_blank" rel="noopener noreferrer"><div>
+        <strong>ChatDOC</strong><div class="meta">Focado em PDFs e documentos</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://jan.ai" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Jan.ai</strong><div class="meta">Roda localmente modelos open-source</div></div><div>🔗</div></a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>IA com bom suporte em Português</h3>
+    <div class="links" id="pt-links">
+      <a class="link" href="https://chat.openai.com" target="_blank" rel="noopener noreferrer"><div>
+        <strong>ChatGPT</strong><div class="meta">Melhor suporte em PT-BR</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://claude.ai" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Claude</strong><div class="meta">Bom para redações e relatórios</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Gemini</strong><div class="meta">Entende gírias e contexto BR</div></div><div>🔗</div></a>
+
+      <a class="link" href="https://chat.qwen.ai" target="_blank" rel="noopener noreferrer"><div>
+        <strong>Qwen</strong><div class="meta">Multilíngue com PT</div></div><div>🔗</div></a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="category">
+    <div class="cat">Teste grátis</div>
+    <div class="cat">Alguns exigem conta</div>
+    <div class="cat">Limites em planos grátis</div>
+  </div>
+  <p style="margin-top:10px">Quer que eu exporte este HTML como arquivo pronto para download ou faça ajustes (tema claro, mais links, adicionar ícones)?</p>
+</footer>
+
+  </div>  <script>
+    function filter(){
+      const q = document.getElementById('q').value.toLowerCase();
+      const links = document.querySelectorAll('.link');
+      links.forEach(a => {
+        const t = a.querySelector('strong').innerText.toLowerCase() + ' ' + a.querySelector('.meta').innerText.toLowerCase();
+        a.style.display = t.includes(q) ? 'flex' : 'none';
+      })
+    }
+    function clearQ(){document.getElementById('q').value='';filter()}
+  </script></body>
+</html>
